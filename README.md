@@ -3,10 +3,12 @@
 `fastvideosave.net`의 화면 구성과 입력 UX를 벤치마킹해 **광고를 모두 걷어내고 새로 만든** 정적 웹앱입니다.
 링크를 붙여넣으면 바로 링크를 분석해 플랫폼·콘텐츠 유형·정규 주소를 보여 주고, 추출 백엔드를 연결하면 형식별 저장 버튼(MP4 · JPG · MP3)이 나타납니다.
 
-- **Vercel (프로덕션)**: https://fastvideosave-clone.vercel.app
+- **Vercel (프로덕션)**: https://fastvideosave-clone-pi.vercel.app
 - **GitHub Pages (미러)**: https://kind-ks.github.io/fastvideosave-clone/
 - **저장소**: https://github.com/Kind-KS/fastvideosave-clone
 - **라이선스**: [MIT](./LICENSE) · 서드파티 고지: [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)
+
+> ℹ️ `fastvideosave-clone.vercel.app` 도메인은 다른 Vercel 계정이 이미 쓰고 있어서, 첫 배포 때 Vercel이 **`fastvideosave-clone-pi.vercel.app`**을 배정했습니다. (`api/resolve.js`의 CORS 허용 목록은 두 주소와 `fastvideosave-clone*.vercel.app` 패턴을 모두 받습니다.)
 
 > ⚠️ **비제휴 고지**
 > FastSave는 Instagram, Threads, Facebook(이상 Meta Platforms, Inc.), X(트위터, X Corp.)와 제휴하거나 후원받지 않은 독립 프로젝트입니다.
@@ -124,7 +126,7 @@ Content-Type: application/json
 
 - `mode` ∈ `reels · video · photo · audio · story · profile · facebook · x · threads`
 - 본문 최대 4096바이트, `url` 최대 2048자
-- `OPTIONS`(CORS 프리플라이트) → `204`, 허용 Origin(`https://fastvideosave-clone.vercel.app`, `https://kind-ks.github.io`, `https://fastvideosave-clone*.vercel.app`, 로컬호스트)에만 CORS 헤더
+- `OPTIONS`(CORS 프리플라이트) → `204`, 허용 Origin(`https://fastvideosave-clone-pi.vercel.app`, `https://fastvideosave-clone.vercel.app`, `https://kind-ks.github.io`, `https://fastvideosave-clone*.vercel.app`, 로컬호스트)에만 CORS 헤더
 
 ### 응답
 
@@ -234,7 +236,7 @@ node tests/resolve.test.js                             # api/resolve.js 단위 �
 
 ## 배포
 
-- **Vercel Hobby**: GitHub 저장소 `Kind-KS/fastvideosave-clone`을 Import하면 정적 파일과 `api/resolve.js`가 함께 배포됩니다. 환경변수 `UPSTREAM_RESOLVER_URL`은 선택입니다.
+- **Vercel Hobby**: GitHub 저장소 `Kind-KS/fastvideosave-clone`을 Import하면 정적 파일과 `api/resolve.js`가 함께 배포됩니다. 프로덕션 주소는 **https://fastvideosave-clone-pi.vercel.app**이고, `main`에 푸시하면 자동 재배포됩니다. 환경변수 `UPSTREAM_RESOLVER_URL`은 선택입니다.
 - **GitHub Pages**: `main` 브랜치 루트를 그대로 올립니다(`https://kind-ks.github.io/fastvideosave-clone/`). GitHub Pages는 Serverless Function을 실행하지 못하므로 항상 "미연결" 상태로 동작합니다.
 
 ## 라이선스

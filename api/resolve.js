@@ -29,7 +29,7 @@
 const ALLOWED_HOSTS = ['instagram.com', 'threads.net', 'threads.com', 'facebook.com', 'fb.watch', 'x.com', 'twitter.com'];
 const SUPPORTED_MODES = ['reels', 'video', 'photo', 'audio', 'story', 'profile', 'facebook', 'x', 'threads'];
 const ALLOWED_MEDIA_FORMATS = ['mp4', 'jpg', 'jpeg', 'png', 'webp', 'mp3', 'm4a'];
-const ALLOWED_ORIGIN_EXACT = ['https://fastvideosave-clone.vercel.app', 'https://kind-ks.github.io'];
+const ALLOWED_ORIGIN_EXACT = ['https://fastvideosave-clone-pi.vercel.app', 'https://fastvideosave-clone.vercel.app', 'https://kind-ks.github.io'];
 const ALLOWED_ORIGIN_PATTERN = /^https:\/\/fastvideosave-clone[a-z0-9-]*\.vercel\.app$/;
 const LOCAL_ORIGIN_PATTERN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
 const MAX_BODY_BYTES = 4096;
