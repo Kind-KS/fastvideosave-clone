@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>인스타그램 릴스 다운로드 — FastSave</title>
+  <meta name="description" content="광고 없는 미디어 링크 도구 FastSave. 인스타그램 릴스·영상·사진·스토리·프로필, 스레드, 페이스북, X(트위터) 링크를 붙여넣으면 플랫폼과 정규 주소를 바로 확인해요. 로그인도 앱 설치도 필요 없어요.">
+  <meta name="theme-color" content="#0891b2">
+  <meta property="og:title" content="인스타그램 릴스 다운로드 — FastSave">
+  <meta property="og:description" content="링크를 붙여넣으면 바로 확인하는 광고 없는 미디어 링크 도구.">
+  <meta property="og:type" content="website">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net data:; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#url-input">입력창으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#reels" data-mode="reels" aria-label="FastSave 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#06b6d4"></stop>
+              <stop offset="1" stop-color="#4f46e5"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="9" fill="url(#brandGrad)"></rect>
+          <path d="M16 7.5v10.5m0 0-4-4m4 4 4-4M9.5 22.5h13" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="brand-name">FastSave</span>
+        <span class="brand-pill">광고 없음</span>
+      </a>
+
+      <nav class="header-tools" aria-label="도구">
+        <button type="button" class="tool-btn tool-video" data-mode="video" aria-label="영상 다운로드 (Video)" title="영상 · Video" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor"></path></svg>
+        </button>
+        <button type="button" class="tool-btn tool-audio" data-mode="audio" aria-label="오디오 추출 (Audio)" title="오디오 · Audio" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 17.5V6l10-2v11.5"></path>
+            <circle cx="6.5" cy="17.5" r="2.5"></circle>
+            <circle cx="16.5" cy="15.5" r="2.5"></circle>
+          </svg>
+        </button>
+        <button type="button" class="tool-btn tool-photo" data-mode="photo" aria-label="사진 다운로드 (Photo)" title="사진 · Photo" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+            <circle cx="8.5" cy="9.5" r="1.5"></circle>
+            <path d="M21 15l-5-5L5 20"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <h1 id="hero-title">인스타그램 릴스 다운로드</h1>
+        <p class="hero-desc" id="hero-desc">인스타그램 릴스 링크를 붙여넣으면 원본 화질 그대로 저장할 수 있어요. 앱 설치도 로그인도 필요 없어요.</p>
+
+        <form id="url-form" class="url-form" novalidate autocomplete="off">
+          <div class="input-shell" id="input-shell">
+            <svg class="field-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"></path>
+              <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"></path>
+            </svg>
+            <label class="sr-only" for="url-input">미디어 링크</label>
+            <input id="url-input" name="url" type="url" inputmode="url" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="릴스 링크를 붙여넣으세요..." aria-describedby="input-error" aria-invalid="false">
+            <button id="paste-btn" type="submit" class="paste-btn" aria-label="붙여넣기 · 자동제출">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="8" y="3" width="8" height="4" rx="1"></rect>
+                <path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                <path d="M9 12h6M9 16h4"></path>
+              </svg>
+              <span class="paste-label">붙여넣기<span class="paste-extra"> · 자동제출</span></span>
+            </button>
+          </div>
+          <p id="input-error" class="field-error" role="alert" hidden></p>
+        </form>
+
+        <p id="paste-hint" class="paste-hint" role="status" hidden></p>
+
+        <button type="button" id="report-link" class="report-link">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 9v4M12 17h.01"></path>
+            <path d="M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path>
+          </svg>
+          <span>문제 신고 · 연동 가이드</span>
+        </button>
+
+        <nav class="mode-tabs" aria-label="도구 모드">
+          <button type="button" class="mode-tab" data-mode="reels" aria-pressed="false">릴스</button>
+          <button type="button" class="mode-tab" data-mode="video" aria-pressed="false">영상</button>
+          <button type="button" class="mode-tab" data-mode="photo" aria-pressed="false">사진</button>
+          <button type="button" class="mode-tab" data-mode="audio" aria-pressed="false">오디오</button>
+          <button type="button" class="mode-tab" data-mode="story" aria-pressed="false">스토리</button>
+          <button type="button" class="mode-tab" data-mode="profile" aria-pressed="false">프로필</button>
+          <button type="button" class="mode-tab" data-mode="facebook" aria-pressed="false">페이스북</button>
+          <button type="button" class="mode-tab" data-mode="x" aria-pressed="false">X</button>
+          <button type="button" class="mode-tab" data-mode="threads" aria-pressed="false">스레드</button>
+        </nav>
+
+        <div id="result-area" class="result-area" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <div class="content">
+      <section class="panel" id="how-to" aria-labelledby="how-to-title">
+        <div class="panel-head">
+          <p class="kicker">HOW TO</p>
+          <h2 id="how-to-title">이용 방법 3단계</h2>
+          <p class="panel-sub">복사하고, 붙여넣고, 형식을 고르면 끝이에요.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>링크 복사</h3>
+            <p>인스타그램·스레드·페이스북·X 앱에서 게시물의 공유 버튼을 누르고 <strong>링크 복사</strong>를 골라요.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>붙여넣기</h3>
+            <p>위 입력창에 붙여넣으면 주소를 찾아 바로 확인을 시작해요. 캡션에 링크가 섞여 있어도 괜찮아요.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>형식 확인</h3>
+            <p>플랫폼과 정규 주소를 확인하고 원하는 형식을 골라요. 파일은 브라우저 다운로드 폴더나 휴대폰 갤러리로 들어가요.</p>
+          </li>
+        </ol>
+        <p class="section-note">지금은 링크를 분석해서 플랫폼·유형·정규 주소를 보여 주는 단계까지 열려 있어요. 실제 파일을 꺼내 오는 추출 서버는 아직 연결되지 않았어요.</p>
+      </section>
+
+      <section class="panel" id="features" aria-labelledby="features-title">
+        <div class="panel-head">
+          <p class="kicker">FEATURES</p>
+          <h2 id="features-title">주요 기능</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9L12 3z"></path><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path></svg>
+            </span>
+            <h3>워터마크 없음</h3>
+            <p>원본 화질 그대로 받아요. 로고나 워터마크를 새로 얹지 않아요.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="11" rx="2"></rect><path d="M6 19h6"></path><rect x="16" y="9" width="6" height="11" rx="1.5"></rect></svg>
+            </span>
+            <h3>어느 기기에서나</h3>
+            <p>안드로이드, 아이폰, 아이패드, 윈도우, 맥의 브라우저에서 같은 화면으로 동작해요.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="8" r="4"></circle></svg>
+            </span>
+            <h3>로그인 없음</h3>
+            <p>계정 아이디와 비밀번호를 묻지 않아요. 공개 게시물 링크만 있으면 돼요.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+            </span>
+            <h3>광고 없음</h3>
+            <p>배너, 팝업, 새 창 광고가 없어요. 화면에는 입력창과 결과 카드만 놓여 있어요.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="auto-submit" aria-labelledby="auto-title">
+        <div class="auto-grid">
+          <div class="panel-head">
+            <p class="kicker">AUTO SUBMIT</p>
+            <h2 id="auto-title">붙여넣으면 알아서 시작해요</h2>
+            <p class="panel-sub">입력창에 링크를 붙여넣는 순간 확인이 시작돼요. 버튼을 한 번 더 누를 필요가 없어요.</p>
+            <ul class="check-list">
+              <li><strong>자동 제출</strong> — Ctrl+V, ⌘+V, 휴대폰에서 길게 눌러 붙여넣기, 어느 쪽이든 붙여넣자마자 링크를 찾아 확인해요.</li>
+              <li><strong>캡션에서 링크만 쏙</strong> — 메시지나 캡션을 통째로 붙여넣어도 주소만 골라내요.</li>
+              <li><strong>잘못된 링크는 빨간 테두리</strong> — 주소가 아니거나 지원하지 않는 링크면 요청을 보내지 않고 입력창을 빨갛게 표시해요.</li>
+              <li><strong>결과가 뜨면 입력창은 비워요</strong> — 다음 링크를 바로 붙여넣을 수 있어요.</li>
+              <li><strong>클립보드 읽기가 막힌 브라우저에서도</strong> — '붙여넣기' 버튼 대신 입력창을 길게 눌러 직접 붙여넣으면 돼요.</li>
+            </ul>
+          </div>
+          <div class="paste-example" aria-label="캡션에서 링크를 추출하는 예시">
+            <p class="example-label">붙여넣은 문장</p>
+            <p class="example-bubble">오늘 본 릴스 https://www.instagram.com/reel/ABC123/?igsh=xyz 너무 웃김</p>
+            <div class="example-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>
+            </div>
+            <p class="example-label">자동으로 찾은 링크</p>
+            <p class="example-bubble example-bubble-code"><code>https://www.instagram.com/reel/ABC123/</code></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="formats" aria-labelledby="formats-title">
+        <div class="panel-head">
+          <p class="kicker">FORMATS</p>
+          <h2 id="formats-title">멀티 포맷 지원</h2>
+          <p class="panel-sub">같은 링크라도 필요한 형식으로 받을 수 있어요.</p>
+        </div>
+        <div class="format-grid">
+          <article class="format-card">
+            <span class="format-tag format-mp4">MP4</span>
+            <h3>영상 · 릴스 · 스토리</h3>
+            <p>원본 화질 그대로 영상 파일로 저장해요.</p>
+          </article>
+          <article class="format-card">
+            <span class="format-tag format-jpg">JPG</span>
+            <h3>사진 · 썸네일</h3>
+            <p>게시물 사진을 원본 해상도 JPG로 저장해요.</p>
+          </article>
+          <article class="format-card">
+            <span class="format-tag format-mp3">MP3</span>
+            <h3>오디오</h3>
+            <p>영상에 담긴 소리만 뽑아 오디오 파일로 저장해요.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="faq" aria-labelledby="faq-title">
+        <div class="panel-head">
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-title">자주 묻는 질문</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3 class="faq-q-wrap">
+              <button type="button" class="faq-q" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
+                <span>무료인가요?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1" hidden>
+              <p>네, 무료예요. 회원가입도 결제도 없고 화면에 광고도 없어요.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q-wrap">
+              <button type="button" class="faq-q" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+                <span>어떤 링크를 넣을 수 있나요?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden>
+              <p>공개된 인스타그램(릴스·게시물·스토리·프로필), 스레드, 페이스북, X(트위터) 링크를 다뤄요. 위쪽 도구 탭에서 모드를 바꿀 수 있어요.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q-wrap">
+              <button type="button" class="faq-q" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+                <span>비공개 계정도 저장할 수 있나요?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden>
+              <p>아니요. 공개 계정의 게시물만 지원해요. 비공개 계정은 로그인 없이 볼 수 없고, 이 사이트는 로그인 정보를 받지 않아요.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q-wrap">
+              <button type="button" class="faq-q" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+                <span>로그인이 필요한가요?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden>
+              <p>아니요. 아이디와 비밀번호를 넣을 칸 자체가 없어요. 앱을 따로 설치할 필요도 없어요.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q-wrap">
+              <button type="button" class="faq-q" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+                <span>화질은 어떻게 되나요?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden>
+              <p>원본에 올라온 해상도를 그대로 가져와요. 원본이 Full HD나 4K라면 같은 해상도로 받아요.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q-wrap">
+              <button type="button" class="faq-q" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+                <span>내려받은 파일은 어디에 저장되나요?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden>
+              <p>브라우저 기본 다운로드 폴더에 저장돼요. 휴대폰에서는 갤러리나 사진 앱에 들어가요.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q-wrap">
+              <button type="button" class="faq-q" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">
+                <span>내 링크나 내려받은 파일을 서버에 저장하나요?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7" hidden>
+              <p>처리하는 동안에만 쓰고 따로 저장하지 않아요. 지금은 추출 서버가 연결되기 전이라 링크 분석 결과만 화면에 보여 줘요.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q-wrap">
+              <button type="button" class="faq-q" id="faq-q8" aria-expanded="false" aria-controls="faq-a8">
+                <span>링크를 넣었는데 저장 버튼이 안 보여요.</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8" hidden>
+              <p>현재는 링크를 분석해서 플랫폼·유형·정규 주소를 보여 주는 단계까지 열려 있어요. 실제 파일을 꺼내 오는 추출 서버는 아직 연결되지 않았어요. 결과 카드의 '연동 방법 보기'에서 설정 방법을 확인할 수 있어요.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-q-wrap">
+              <button type="button" class="faq-q" id="faq-q9" aria-expanded="false" aria-controls="faq-a9">
+                <span>저작권은 어떻게 되나요?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a9" role="region" aria-labelledby="faq-q9" hidden>
+              <p>본인이 올린 콘텐츠이거나 원작자의 허락을 받은 경우에만 저장해 주세요. 저장한 파일을 상업적으로 쓰려면 원작자에게 따로 허락을 받아야 해요.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel rights-panel" id="rights" aria-labelledby="rights-title">
+        <div class="panel-head">
+          <p class="kicker">RIGHTS</p>
+          <h2 id="rights-title">권리 안내</h2>
+        </div>
+        <p>게시물의 저작권은 원작자에게 있어요. 개인적으로 보고 소장하는 용도로만 써 주세요. 상업적 이용, 재배포, 다른 사람의 창작물을 자기 것처럼 올리는 일은 권리 침해가 될 수 있어요.</p>
+        <p>본인 콘텐츠인데 다른 곳에 올라가 있거나, 문제가 되는 게시물을 발견했다면 <a href="https://github.com/Kind-KS/fastvideosave-clone/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a>로 알려 주세요.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#reels" data-mode="reels" aria-label="FastSave 홈">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="url(#brandGrad)"></rect>
+            <path d="M16 7.5v10.5m0 0-4-4m4 4 4-4M9.5 22.5h13" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="brand-name">FastSave</span>
+        </a>
+        <p>링크를 붙여넣고 형식을 확인하는 데까지 한 화면에서 끝내는 광고 없는 미디어 링크 도구예요.</p>
+        <p class="footer-badges"><span>무료</span><span>로그인 없음</span><span>광고 없음</span></p>
+      </div>
+
+      <nav class="footer-col" aria-label="도구">
+        <h3>도구</h3>
+        <button type="button" class="footer-link" data-mode="reels">릴스 다운로더</button>
+        <button type="button" class="footer-link" data-mode="video">영상 다운로더</button>
+        <button type="button" class="footer-link" data-mode="photo">사진 다운로더</button>
+        <button type="button" class="footer-link" data-mode="audio">오디오(MP3) 추출</button>
+        <button type="button" class="footer-link" data-mode="story">스토리 다운로더</button>
+        <button type="button" class="footer-link" data-mode="profile">프로필 다운로더</button>
+        <button type="button" class="footer-link" data-mode="facebook">페이스북 영상</button>
+        <button type="button" class="footer-link" data-mode="x">X(트위터) 영상</button>
+        <button type="button" class="footer-link" data-mode="threads">스레드 미디어</button>
+      </nav>
+
+      <nav class="footer-col" aria-label="안내">
+        <h3>안내</h3>
+        <a class="footer-link" href="#faq">자주 묻는 질문</a>
+        <button type="button" class="footer-link" id="footer-report">문제 신고 · 연동 가이드</button>
+        <a class="footer-link" href="https://github.com/Kind-KS/fastvideosave-clone#api" target="_blank" rel="noopener noreferrer">API 스펙 (README)</a>
+        <button type="button" class="footer-link" id="theme-toggle" aria-pressed="false">다크 모드로 보기</button>
+      </nav>
+
+      <div class="footer-col">
+        <h3>라이선스 · 권리</h3>
+        <a class="footer-link" href="https://github.com/Kind-KS/fastvideosave-clone/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">코드 MIT 라이선스</a>
+        <a class="footer-link" href="https://github.com/Kind-KS/fastvideosave-clone/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener noreferrer">Pretendard 서체 (OFL 1.1)</a>
+        <p class="footer-copy">© 2026 FastSave · MIT License</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>FastSave는 Instagram, Threads, Facebook, X(트위터) 및 Meta와 제휴하거나 후원받지 않은 독립 프로젝트예요. fastvideosave.net은 화면 구성을 참고용으로만 살펴봤고 코드·이미지·상표를 가져오지 않았어요. 모든 상표는 각 소유자의 재산이에요.</p>
+      <p>저작권은 원작자에게 있어요. 개인적인 감상과 소장 용도로만 써 주세요.</p>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal-head">
+        <h2 id="modal-title">문제 신고 · 연동 가이드</h2>
+        <button type="button" class="modal-close" id="modal-close" aria-label="닫기">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <section class="modal-section" id="modal-report">
+          <h3>문제 신고</h3>
+          <p>링크가 확인되지 않거나 화면이 이상하게 보이면 GitHub Issues에 알려 주세요. 링크와 어떤 일이 있었는지 적어 주시면 확인이 빨라요.</p>
+          <p class="modal-warn">비밀번호, 계정 정보, 주민등록번호 같은 개인정보는 절대 적지 마세요.</p>
+          <p><a class="btn btn-secondary btn-sm" href="https://github.com/Kind-KS/fastvideosave-clone/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues에 신고하기</a></p>
+        </section>
+
+        <section class="modal-section" id="modal-guide">
+          <h3>연동 가이드 — 실시간 추출 백엔드 붙이기</h3>
+          <p>지금 화면은 링크를 분석해서 플랫폼·유형·정규 주소를 보여 주는 단계까지 동작해요. 파일을 실제로 꺼내 오려면 Vercel Serverless Function인 <code>api/resolve.js</code>가 추출 서버를 프록시하도록 연결하면 돼요.</p>
+          <ol class="modal-steps">
+            <li>Vercel 프로젝트의 환경변수 <code>UPSTREAM_RESOLVER_URL</code>에 https로 열리는 추출 서버 주소를 넣어요.</li>
+            <li><code>config.js</code>의 <code>DOWNLOADER_API_URL</code> 값을 <code>/api/resolve</code>(또는 다른 추출 API 주소)로 바꿔요.</li>
+            <li>다시 붙여넣으면 <code>POST /api/resolve</code>가 호출되고, 응답의 <code>media[]</code>가 저장 버튼으로 표시돼요.</li>
+          </ol>
+          <p class="modal-label">요청</p>
+          <pre class="modal-code"><code>POST /api/resolve
+Content-Type: application/json
+
+{ "url": "https://www.instagram.com/reel/ABC123/", "mode": "reels" }</code></pre>
+          <p class="modal-label">미설정 시 응답 (503)</p>
+          <pre class="modal-code"><code>{ "ok": false, "error": "not_configured", "configured": false }</code></pre>
+          <p class="modal-label">연결된 추출 서버의 응답 (200)</p>
+          <pre class="modal-code"><code>{ "ok": true, "media": [
+  { "format": "mp4", "label": "MP4 · 원본 화질", "quality": "HD", "url": "https://.../file.mp4" }
+] }</code></pre>
+          <p>허용 도메인(인스타그램·스레드·페이스북·fb.watch·X) 밖의 주소는 400으로 거절하고, 내부망 주소로의 요청(SSRF)도 막아요. 자세한 스펙은 README에 있어요.</p>
+          <p><a class="btn btn-secondary btn-sm" href="https://github.com/Kind-KS/fastvideosave-clone#api" target="_blank" rel="noopener noreferrer">README에서 전체 스펙 보기</a></p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

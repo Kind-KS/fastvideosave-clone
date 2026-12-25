@@ -1,0 +1,11 @@
+{
+  "name": "fastvideosave-clone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "광고 없는 미디어 링크 분석 웹앱 — fastvideosave.net UI/UX 벤치마킹 클론 (Vercel + GitHub Pages)",
+  "license": "MIT",
+  "scripts": {
+    "serve": "python3 -m http.server 8787",
+    "test": "python3 tests/verify.py && node tests/resolve.test.js"
+  }
+}
